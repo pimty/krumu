@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Profile | ณพรรษมน วีระกุล</title>
+
+  <!-- ฟอนต์ภาษาไทยจาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =========================
+       ตั้งค่าพื้นฐาน
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Mali", sans-serif;
+      color: #674f59;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.9) 0 4px, transparent 5px),
+        linear-gradient(135deg, #fff5f8 0%, #ffe8f1 45%, #f9ecff 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =========================
+       ลายตกแต่งพื้นหลัง
+    ========================= */
+
+    body::before,
+    body::after {
+      content: "🌼";
+      position: fixed;
+      z-index: 0;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: 7%;
+      left: 4%;
+      font-size: 90px;
+      transform: rotate(-15deg);
+    }
+
+    body::after {
+      right: 4%;
+      bottom: 5%;
+      font-size: 110px;
+      transform: rotate(18deg);
+    }
+
+    .background-decoration {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .circle-one {
+      width: 230px;
+      height: 230px;
+      top: -80px;
+      right: -70px;
+      background: #ffd5e5;
+    }
+
+    .circle-two {
+      width: 190px;
+      height: 190px;
+      bottom: -50px;
+      left: -60px;
+      background: #e7d4ff;
+    }
+
+    /* =========================
+       เมนูด้านบน
+    ========================= */
+
+    .navbar {
+      width: 100%;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Itim", cursive;
+      font-size: 29px;
+      color: #d96b98;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #9a79c5;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      display: inline-block;
+      text-decoration: none;
+      color: #765967;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(173, 109, 137, 0.08);
+    }
+
+    .nav-menu a:hover {
+      background: #ed8eb5;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* =========================
+       ส่วนเนื้อหาหลัก
+    ========================= */
+
+    .profile-section {
+      min-height: calc(100vh - 85px);
+      padding: 35px 7% 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.35fr;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 38px;
+      box-shadow:
+        0 25px 65px rgba(177, 108, 139, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(15px);
+      overflow: hidden;
+    }
+
+    /* =========================
+       ฝั่งรูปโปรไฟล์
+    ========================= */
+
+    .profile-left {
+      background:
+        linear-gradient(rgba(255, 207, 225, 0.72), rgba(235, 216, 255, 0.72)),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 12px,
+          rgba(255, 255, 255, 0.2) 12px,
+          rgba(255, 255, 255, 0.2) 24px
+        );
+      padding: 55px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 42px;
+      animation: floatFlower 4s ease-in-out infinite;
+    }
+
+    .flower-one {
+      top: 25px;
+      left: 25px;
+    }
+
+    .flower-two {
+      right: 28px;
+      bottom: 25px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatFlower {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(7deg);
+      }
+    }
+
+    .profile-image-frame {
+      width: 245px;
+      height: 245px;
+      padding: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #f4a7c4, #c9a8e8);
+      box-shadow: 0 18px 35px rgba(142, 88, 119, 0.22);
+      position: relative;
+    }
+
+    .profile-image-frame::after {
+      content: "♡";
+      width: 52px;
+      height: 52px;
+      position: absolute;
+      right: 5px;
+      bottom: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ec7fab;
+      font-size: 30px;
+      box-shadow: 0 7px 18px rgba(168, 101, 132, 0.2);
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 5px solid white;
+      background: #fff5f8;
+    }
+
+    .nickname-label {
+      margin-top: 27px;
+      padding: 8px 23px;
+      border-radius: 30px;
+      background: #ffffff;
+      color: #d96699;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(174, 101, 135, 0.12);
+    }
+
+    .small-text {
+      margin-top: 13px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #816976;
+    }
+
+    /* =========================
+       ฝั่งข้อมูลส่วนตัว
+    ========================= */
+
+    .profile-right {
+      padding: 55px 55px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .greeting {
+      display: inline-block;
+      width: fit-content;
+      padding: 7px 16px;
+      margin-bottom: 12px;
+      border-radius: 30px;
+      background: #fff0f5;
+      color: #d86f9c;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .profile-title {
+      font-family: "Itim", cursive;
+      font-size: clamp(37px, 5vw, 58px);
+      line-height: 1.15;
+      color: #59434c;
+      margin-bottom: 8px;
+    }
+
+    .profile-title span {
+      color: #db75a0;
+    }
+
+    .subtitle {
+      color: #9a8290;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 27px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .info-card {
+      min-height: 105px;
+      padding: 18px;
+      border-radius: 21px;
+      background: #ffffff;
+      border: 1px solid #f7dce7;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(150, 93, 121, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: #efa5c3;
+      box-shadow: 0 15px 28px rgba(150, 93, 121, 0.15);
+    }
+
+    .info-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .info-icon {
+      min-width: 52px;
+      height: 52px;
+      border-radius: 17px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe4ee, #eee2ff);
+      font-size: 25px;
+    }
+
+    .info-content h3 {
+      color: #d2769c;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .info-content p {
+      color: #624d57;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .quote-box {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #fff0f5, #f6efff);
+      border-left: 5px solid #e890b3;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #7e6571;
+    }
+
+    /* =========================
+       ส่วนท้าย
+    ========================= */
+
+    footer {
+      padding: 22px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #a18491;
+      font-size: 13px;
+    }
+
+    /* =========================
+       รองรับหน้าจอมือถือ
+    ========================= */
+
+    @media screen and (max-width: 850px) {
+      .navbar {
+        padding: 18px 5%;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .profile-section {
+        padding: 20px 5% 55px;
+      }
+
+      .profile-card {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+      }
+
+      .profile-left {
+        padding: 45px 25px;
+      }
+
+      .profile-right {
+        padding: 40px 28px;
+      }
+
+      .profile-title {
+        text-align: center;
+      }
+
+      .greeting {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .subtitle {
+        text-align: center;
+      }
+    }
+
+    @media screen and (max-width: 540px) {
+      .profile-image-frame {
+        width: 205px;
+        height: 205px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-card.full-width {
+        grid-column: auto;
+      }
+
+      .profile-right {
+        padding: 35px 20px;
+      }
+
+      .profile-title {
+        font-size: 39px;
+      }
+
+      .info-card {
+        min-height: 95px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- วงกลมตกแต่งพื้นหลัง -->
+  <div class="background-decoration circle-one"></div>
+  <div class="background-decoration circle-two"></div>
+
+  <!-- เมนู -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      My<span>Profile</span> 🌷
+    </a>
+
+    <ul class="nav-menu">
+       <li>
+                    <a href="index1.html">
+                        ← กลับหน้าหลัก
+                    </a>
+                </li>
+
+        </nav>
+
+  <!-- เนื้อหาโปรไฟล์ -->
+  <main class="profile-section" id="profile">
+
+    <section class="profile-card">
+
+      <!-- ส่วนรูปโปรไฟล์ -->
+      <div class="profile-left">
+
+        <span class="flower flower-one">🌼</span>
+        <span class="flower flower-two">🌼</span>
+
+        <div class="profile-image-frame">
+
+          <!--
+            เปลี่ยน profile.jpg
+            เป็นชื่อไฟล์รูปภาพของคุณ
+          -->
+          <img
+            src="profile.jpg"
+            alt="รูปโปรไฟล์ของณพรรษมน วีระกุล"
+            class="profile-image"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/4140/4140047.png'"
+          >
+
+        </div>
+
+        <div class="nickname-label">
+          ชื่อเล่น : ไตเติ้ล
+        </div>
+
+        <p class="small-text">
+          ยินดีต้อนรับเข้าสู่พื้นที่เล็ก ๆ<br>
+          ที่บอกเล่าเรื่องราวเกี่ยวกับตัวฉัน
+        </p>
+
+      </div>
+
+      <!-- ส่วนข้อมูล -->
+      <div class="profile-right" id="information">
+
+        <span class="greeting">
+          Hello, nice to meet you ♡
+        </span>
+
+        <h1 class="profile-title">
+          ณพรรษมน <span>วีระกุล</span>
+        </h1>
+
+        <p class="subtitle">
+          หน้าเว็บไซต์แนะนำตัวส่วนบุคคล ถ่ายทอดข้อมูลของฉัน
+          ผ่านดีไซน์สีชมพูพาสเทลที่อบอุ่น สดใส และเป็นกันเอง
+        </p>
+
+        <div class="info-grid">
+
+          <article class="info-card">
+            <div class="info-icon">👩🏻</div>
+
+            <div class="info-content">
+              <h3>ชื่อ–นามสกุล</h3>
+              <p>นางสาวณพรรษมน วีระกุล</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">🎀</div>
+
+            <div class="info-content">
+              <h3>ชื่อเล่น</h3>
+              <p>ไตเติ้ล</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">🎂</div>
+
+            <div class="info-content">
+              <h3>อายุ</h3>
+              <p>25 ปี</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">📅</div>
+
+            <div class="info-content">
+              <h3>วันเดือนปีเกิด</h3>
+              <p>วันจันทร์ที่ 4 กันยายน 2543</p>
+            </div>
+          </article>
+
+          <article class="info-card full-width">
+            <div class="info-icon">🏡</div>
+
+            <div class="info-content">
+              <h3>ภูมิลำเนา</h3>
+              <p>จังหวัดชุมพร ประเทศไทย</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="quote-box">
+          “จงเป็นตัวเองในเวอร์ชันที่มีความสุข
+          เติบโตอย่างอ่อนโยน และเปล่งประกายในแบบของเรา”
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Napatsamon Weerakun · Designed with ♡
+  </footer>
+
+</body>
+</html>

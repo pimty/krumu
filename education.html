@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ประวัติการศึกษา</title>
+
+    <!-- ฟอนต์ภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Sarabun", sans-serif;
+            color: #56455f;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.9) 0 6px, transparent 7px),
+                radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.8) 0 8px, transparent 9px),
+                linear-gradient(135deg, #fff2f8, #f2ecff, #e9f8ff);
+            background-size: 90px 90px, 130px 130px, cover;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ดอกไม้ตกแต่งพื้นหลัง */
+        .flower {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.45;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .flower-one {
+            top: 12%;
+            left: 4%;
+            font-size: 45px;
+        }
+
+        .flower-two {
+            top: 34%;
+            right: 4%;
+            font-size: 55px;
+            animation-delay: 1s;
+        }
+
+        .flower-three {
+            bottom: 10%;
+            left: 5%;
+            font-size: 50px;
+            animation-delay: 2s;
+        }
+
+        .flower-four {
+            bottom: 28%;
+            right: 8%;
+            font-size: 35px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(8deg);
+            }
+        }
+
+        /* เมนูด้านบน */
+        nav {
+            width: 100%;
+            padding: 15px 8%;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(221, 185, 230, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(151, 111, 166, 0.08);
+        }
+
+        .logo {
+            font-family: "Mali", cursive;
+            font-size: 20px;
+            font-weight: 700;
+            color: #a35fb5;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 17px;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e993ba, #a98be3);
+            border-radius: 50px;
+            box-shadow: 0 6px 15px rgba(175, 120, 198, 0.25);
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(175, 120, 198, 0.35);
+        }
+
+        /* ส่วนหัว */
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 25px 45px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #bb71a1;
+            border: 1px solid #f2c5df;
+            border-radius: 50px;
+            font-family: "Mali", cursive;
+            font-size: 15px;
+            box-shadow: 0 5px 15px rgba(194, 125, 166, 0.1);
+        }
+
+        .hero h1 {
+            font-family: "Mali", cursive;
+            font-size: clamp(36px, 7vw, 64px);
+            color: #9c65b0;
+            text-shadow: 3px 3px 0 #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #74637c;
+        }
+
+        /* แกลเลอรีรูปภาพ */
+        .gallery {
+            max-width: 1100px;
+            margin: 10px auto 65px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 7px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px rgba(137, 96, 153, 0.15);
+            transition: 0.35s;
+        }
+
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(3) {
+            transform: rotate(-2deg);
+        }
+
+        .gallery-item:nth-child(2),
+        .gallery-item:nth-child(4) {
+            transform: rotate(2deg);
+        }
+
+        .gallery-item:hover {
+            transform: rotate(0deg) translateY(-8px) scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item span {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            padding: 8px 12px;
+            text-align: center;
+            color: #715276;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            font-family: "Mali", cursive;
+            font-size: 14px;
+        }
+
+        /* ส่วน Timeline */
+        .education-section {
+            max-width: 950px;
+            margin: auto;
+            padding: 20px 25px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-family: "Mali", cursive;
+            font-size: 35px;
+            color: #a267b3;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #89738f;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 5px;
+            border-radius: 10px;
+            background: linear-gradient(#f2a9ca, #b499e5, #8fc8e8);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 0 45px 45px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 28px;
+            width: 25px;
+            height: 25px;
+            border: 6px solid #ffffff;
+            border-radius: 50%;
+            background: #c681c7;
+            box-shadow: 0 0 0 5px rgba(198, 129, 199, 0.18);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -13px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -13px;
+        }
+
+        .education-card {
+            position: relative;
+            padding: 27px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(123, 92, 137, 0.13);
+            transition: 0.35s;
+            overflow: hidden;
+        }
+
+        .education-card::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            right: -25px;
+            bottom: -30px;
+            border-radius: 50%;
+            background: rgba(235, 187, 225, 0.25);
+        }
+
+        .education-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(123, 92, 137, 0.2);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #ffe1ef, #e4dcff);
+        }
+
+        .level {
+            display: inline-block;
+            margin-bottom: 9px;
+            padding: 6px 13px;
+            color: #ad6596;
+            background: #fff0f7;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .education-card h3 {
+            font-family: "Mali", cursive;
+            font-size: 23px;
+            color: #845592;
+            margin-bottom: 12px;
+        }
+
+        .education-card p {
+            margin: 8px 0;
+            line-height: 1.7;
+            color: #716477;
+        }
+
+        .graduation-year {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            padding: 9px 14px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #e391b8, #a98adc);
+            border-radius: 13px;
+            font-weight: 500;
+        }
+
+        /* ข้อความท้ายหน้า */
+        .quote {
+            max-width: 800px;
+            margin: 0 auto 70px;
+            padding: 35px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.67);
+            border: 2px dashed #deb6dc;
+            border-radius: 35px;
+        }
+
+        .quote p {
+            font-family: "Mali", cursive;
+            color: #8b6296;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            color: #816f88;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        /* รองรับหน้าจอแท็บเล็ต */
+        @media screen and (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* รองรับโทรศัพท์มือถือ */
+        @media screen and (max-width: 650px) {
+            nav {
+                padding: 13px 5%;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .back-button {
+                padding: 8px 13px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .gallery-item {
+                height: 170px;
+                border-width: 5px;
+                border-radius: 22px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                left: 0;
+                padding: 0 0 30px 45px;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 3px;
+                right: auto;
+            }
+
+            .education-card {
+                padding: 22px;
+            }
+
+            .flower {
+                opacity: 0.25;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- รูปดอกไม้ตกแต่งพื้นหลัง -->
+    <div class="flower flower-one">🌸</div>
+    <div class="flower flower-two">🌼</div>
+    <div class="flower flower-three">🌷</div>
+    <div class="flower flower-four">✨</div>
+
+    <!-- เมนู -->
+    <nav>
+        <div class="logo">🌷 My Education</div>
+
+        <!-- เปลี่ยน index.html เป็นชื่อไฟล์หน้าแรกของคุณ -->
+        <a href="index1.html" class="back-button">
+            ← กลับหน้าหลัก
+        </a>
+    </nav>
+
+    <!-- ส่วนหัว -->
+    <header class="hero">
+        <div class="hero-badge">📚 เส้นทางแห่งการเรียนรู้</div>
+
+        <h1>ประวัติการศึกษา</h1>
+
+        <p>
+            ทุกช่วงเวลาของการศึกษา คือประสบการณ์สำคัญที่ช่วยพัฒนาความรู้
+            ความสามารถ และสร้างแรงบันดาลใจในการก้าวไปสู่อนาคต
+        </p>
+    </header>
+
+    <!-- รูปภาพตกแต่ง 4 รูป -->
+    <section class="gallery">
+
+        <div class="gallery-item">
+            <img
+                src="sp1.jpg"
+                alt="นักเรียนกำลังศึกษา"
+            >
+            <span>ช่วงเวลาแห่งการเรียนรู้</span>
+        </div>
+
+        <div class="gallery-item">
+            <img
+                src="sp2.jpg"
+                alt="บรรยากาศภายในห้องเรียน"
+            >
+            <span>ประสบการณ์ในห้องเรียน</span>
+        </div>
+
+        <div class="gallery-item">
+            <img
+                src="sp3.jpg"
+                alt="มหาวิทยาลัย"
+            >
+            <span>ก้าวสู่รั้วมหาวิทยาลัย</span>
+        </div>
+
+        <div class="gallery-item">
+            <img
+                src="sp4.jpg"
+                alt="วันสำเร็จการศึกษา"
+            >
+            <span>ความสำเร็จและความภาคภูมิใจ</span>
+        </div>
+
+    </section>
+
+    <!-- ประวัติการศึกษา -->
+    <main class="education-section">
+
+        <div class="section-title">
+            <h2>Education Timeline</h2>
+            <p>เส้นทางการศึกษาตั้งแต่ระดับมัธยมศึกษาจนถึงระดับปริญญาตรี</p>
+        </div>
+
+        <div class="timeline">
+
+            <!-- ระดับมัธยมศึกษาตอนต้น -->
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <article class="education-card">
+                    <div class="card-icon">🏫</div>
+
+                    <span class="level">มัธยมศึกษาตอนต้น</span>
+
+                    <h3>โรงเรียนศรียาภัย 2</h3>
+
+                    <p>
+                        เป็นช่วงเวลาที่ได้เรียนรู้พื้นฐานในหลากหลายรายวิชา
+                        และพัฒนาทักษะที่สำคัญสำหรับการศึกษาต่อในระดับที่สูงขึ้น
+                    </p>
+
+                    <div class="graduation-year">
+                        🎓 สำเร็จการศึกษา ปี พ.ศ. 2558
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ระดับมัธยมศึกษาตอนปลาย -->
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <article class="education-card">
+                    <div class="card-icon">📖</div>
+
+                    <span class="level">มัธยมศึกษาตอนปลาย</span>
+
+                    <h3>โรงเรียนศรียาภัย</h3>
+
+                    <p>
+                        <strong>แผนการเรียน:</strong> สายศิลป์–คำนวณ
+                    </p>
+
+                    <p>
+                        ได้พัฒนาทักษะด้านภาษา การคิดวิเคราะห์ และการคำนวณ
+                        เพื่อเตรียมความพร้อมสำหรับการศึกษาต่อในระดับมหาวิทยาลัย
+                    </p>
+
+                    <div class="graduation-year">
+                        🎓 สำเร็จการศึกษา ปี พ.ศ. 2561
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ระดับปริญญาตรี -->
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <article class="education-card">
+                    <div class="card-icon">🎓</div>
+
+                    <span class="level">ระดับปริญญาตรี</span>
+
+                    <h3>มหาวิทยาลัยนเรศวร</h3>
+
+                    <p>
+                        <strong>คณะ:</strong> มนุษยศาสตร์
+                    </p>
+
+                    <p>
+                        <strong>สาขาวิชา:</strong> ภาษาจีน
+                    </p>
+
+                    <p>
+                        ได้ศึกษาและพัฒนาทักษะการใช้ภาษาจีน ทั้งด้านการฟัง
+                        การพูด การอ่าน การเขียน รวมถึงความรู้ด้านวัฒนธรรมจีน
+                    </p>
+
+                    <div class="graduation-year">
+                        🎓 สำเร็จการศึกษา ปี พ.ศ. 2565
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- คำคม -->
+    <section class="quote">
+        <p>
+            “การศึกษาไม่ใช่เพียงการเรียนรู้จากหนังสือ<br>
+            แต่คือการสะสมประสบการณ์ เพื่อเติบโตเป็นตัวเราในเวอร์ชันที่ดีขึ้น”
+        </p>
+    </section>
+
+    <footer>
+        สร้างด้วยความตั้งใจ 💗 | My Education Portfolio
+    </footer>
+
+</body>
+</html>

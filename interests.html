@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>สิ่งที่ฉันสนใจ</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           ตั้งค่าพื้นฐาน
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Sarabun", sans-serif;
+            color: #66566e;
+            background:
+                radial-gradient(circle at 10% 20%, #ffffff 0 5px, transparent 6px),
+                radial-gradient(circle at 85% 30%, #ffffffaa 0 7px, transparent 8px),
+                linear-gradient(135deg, #fff1f7, #f7f0ff, #eefaff);
+            background-size: 100px 100px, 140px 140px, cover;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        /* =========================
+           ของตกแต่งพื้นหลัง
+        ========================= */
+
+        .decoration {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.35;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .flower-one {
+            top: 15%;
+            left: 3%;
+            font-size: 48px;
+        }
+
+        .flower-two {
+            top: 40%;
+            right: 4%;
+            font-size: 55px;
+            animation-delay: 1s;
+        }
+
+        .flower-three {
+            bottom: 12%;
+            left: 5%;
+            font-size: 50px;
+            animation-delay: 2s;
+        }
+
+        .sparkle {
+            right: 8%;
+            bottom: 25%;
+            font-size: 38px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floating {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-13px) rotate(7deg);
+            }
+        }
+
+        /* =========================
+           เมนูด้านบน
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            padding: 14px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(221, 180, 220, 0.45);
+            box-shadow: 0 6px 22px rgba(127, 85, 145, 0.08);
+        }
+
+        .logo {
+            font-family: "Mali", cursive;
+            font-size: 20px;
+            font-weight: 700;
+            color: #9c5eac;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ea90b8, #a78ae2);
+            border-radius: 50px;
+            box-shadow: 0 7px 18px rgba(166, 114, 190, 0.25);
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 25px rgba(166, 114, 190, 0.35);
+        }
+
+        /* =========================
+           ส่วนหัวเว็บไซต์
+        ========================= */
+
+        .hero {
+            max-width: 1050px;
+            margin: auto;
+            padding: 85px 25px 65px;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 9px 21px;
+            font-family: "Mali", cursive;
+            color: #b26b9a;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #f0c6dc;
+            border-radius: 50px;
+            box-shadow: 0 5px 18px rgba(181, 112, 156, 0.1);
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            font-family: "Mali", cursive;
+            font-size: clamp(40px, 7vw, 68px);
+            color: #955fa8;
+            text-shadow: 4px 4px 0 #ffffff;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.9;
+            color: #78677e;
+        }
+
+        .scroll-button {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 12px 24px;
+            font-family: "Mali", cursive;
+            color: #8e5c9d;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.83);
+            border: 1px solid #e7c6e6;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .scroll-button:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+        }
+
+        /* =========================
+           เนื้อหาแต่ละ Part
+        ========================= */
+
+        .interests-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 25px 80px;
+        }
+
+        .interest-part {
+            position: relative;
+            margin-bottom: 48px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: 40px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 36px;
+            box-shadow: 0 18px 45px rgba(124, 87, 140, 0.14);
+            transition: 0.35s;
+        }
+
+        .interest-part:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 24px 55px rgba(124, 87, 140, 0.2);
+        }
+
+        /* สลับรูปไปอยู่ด้านขวา */
+        .interest-part.reverse .part-image {
+            order: 2;
+        }
+
+        .interest-part.reverse .part-content {
+            order: 1;
+        }
+
+        .interest-part::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(239, 192, 221, 0.22);
+        }
+
+        .interest-part::after {
+            content: "";
+            position: absolute;
+            left: -50px;
+            bottom: -70px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(192, 179, 238, 0.2);
+        }
+
+        /* =========================
+           รูปภาพแต่ละ Part
+        ========================= */
+
+        .part-image {
+            position: relative;
+            z-index: 2;
+            height: 390px;
+            overflow: hidden;
+            border-radius: 27px;
+            box-shadow: 0 14px 30px rgba(114, 81, 127, 0.18);
+        }
+
+        .part-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .interest-part:hover .part-image img {
+            transform: scale(1.06);
+        }
+
+        .image-caption {
+            position: absolute;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            padding: 10px 15px;
+            text-align: center;
+            font-family: "Mali", cursive;
+            color: #755479;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 17px;
+        }
+
+        /* =========================
+           เนื้อหาในการ์ด
+        ========================= */
+
+        .part-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px 20px 20px 5px;
+        }
+
+        .part-number {
+            display: inline-block;
+            margin-bottom: 13px;
+            padding: 6px 15px;
+            font-family: "Mali", cursive;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ab6692;
+            background: #fff0f7;
+            border-radius: 50px;
+        }
+
+        .part-icon {
+            width: 66px;
+            height: 66px;
+            margin-bottom: 17px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            background: linear-gradient(135deg, #ffe1ef, #e4dcff);
+            border-radius: 21px;
+            box-shadow: 0 8px 20px rgba(175, 124, 181, 0.16);
+        }
+
+        .part-content h2 {
+            margin-bottom: 14px;
+            font-family: "Mali", cursive;
+            font-size: 27px;
+            color: #855391;
+        }
+
+        .part-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #6f6174;
+        }
+
+        .highlight {
+            color: #bb6192;
+            font-weight: 600;
+        }
+
+        .small-quote {
+            margin-top: 20px;
+            padding: 13px 17px;
+            font-family: "Mali", cursive;
+            color: #8c6297;
+            background: linear-gradient(135deg, #fff1f8, #f1edff);
+            border-left: 5px solid #d893bc;
+            border-radius: 0 16px 16px 0;
+        }
+
+        /* =========================
+           ส่วนท้าย
+        ========================= */
+
+        .final-quote {
+            max-width: 850px;
+            margin: 0 auto 75px;
+            padding: 40px 28px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.72);
+            border: 2px dashed #dfb4d8;
+            border-radius: 36px;
+        }
+
+        .final-quote span {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 38px;
+        }
+
+        .final-quote p {
+            font-family: "Mali", cursive;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #8a6095;
+        }
+
+        footer {
+            padding: 26px;
+            text-align: center;
+            color: #806e86;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* =========================
+           รองรับหน้าจอขนาดเล็ก
+        ========================= */
+
+        @media screen and (max-width: 850px) {
+            .interest-part,
+            .interest-part.reverse {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .interest-part.reverse .part-image,
+            .interest-part.reverse .part-content {
+                order: initial;
+            }
+
+            .part-image {
+                height: 330px;
+            }
+
+            .part-content {
+                padding: 15px 10px 20px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            nav {
+                padding: 13px 5%;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .back-button {
+                padding: 8px 13px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 20px 45px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .interests-container {
+                padding: 0 15px 60px;
+            }
+
+            .interest-part {
+                padding: 14px;
+                border-radius: 28px;
+            }
+
+            .part-image {
+                height: 260px;
+                border-radius: 22px;
+            }
+
+            .part-content h2 {
+                font-size: 23px;
+            }
+
+            .decoration {
+                opacity: 0.2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ของตกแต่งพื้นหลัง -->
+    <div class="decoration flower-one">🌸</div>
+    <div class="decoration flower-two">🌼</div>
+    <div class="decoration flower-three">🌷</div>
+    <div class="decoration sparkle">✨</div>
+
+    <!-- เมนูด้านบน -->
+    <nav>
+        <div class="logo">🌷 My Interests</div>
+
+        <!-- ลิงก์กลับไปหน้าแรก -->
+        <a href="index1.html" class="back-button">
+            ← กลับหน้าหลัก
+        </a>
+    </nav>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header class="hero">
+        <div class="hero-label">✨ เรื่องราวที่ฉันชื่นชอบ</div>
+
+        <h1>สิ่งที่ฉันสนใจ</h1>
+
+        <p>
+            ฉันเป็นคนที่มีความสุขกับเรื่องเล็ก ๆ ในชีวิต
+            และมักได้รับแรงบันดาลใจจากผู้คน ความทรงจำ
+            ธรรมชาติ งานศิลปะ และสมาชิกตัวน้อยที่อยู่รอบตัว
+        </p>
+
+        <a href="#my-interests" class="scroll-button">
+            สำรวจเรื่องราวของฉัน ↓
+        </a>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="interests-container" id="my-interests">
+
+        <!-- Part 1 : เจนนี่ -->
+        <section class="interest-part">
+
+            <div class="part-image">
+                <!-- เปลี่ยนเป็นรูปเจนนี่ของคุณได้ -->
+                <img
+                    src="imagesjennie.jpg"
+                    alt="เจนนี่ ศิลปินที่ฉันชื่นชอบ"
+                >
+
+                <div class="image-caption">
+                    Jennie Ruby Jane 🎤
+                </div>
+            </div>
+
+            <div class="part-content">
+                <span class="part-number">PART 01</span>
+
+                <div class="part-icon">🎤</div>
+
+                <h2>ศิลปินที่ฉันชื่นชอบ</h2>
+
+                <p>
+                    ฉันเป็นแฟนของ
+                    <span class="highlight">เจนนี่ หรือ Jennie Ruby Jane</span>
+                    มาก ๆ เธอไม่ได้เป็นเพียงศิลปินที่ฉันชื่นชอบ
+                    แต่ยังเป็นแรงผลักดันให้ฉันตั้งใจทำงานพิเศษ
+                    และรับจ้างทำรายงาน เพื่อเก็บเงินไว้สำหรับการไปชมคอนเสิร์ต
+                    ในวันที่ฝันไว้
+                </p>
+
+                <div class="small-quote">
+                    “ทุกความพยายามกำลังพาฉันเข้าใกล้วันที่ได้พบศิลปินที่รัก”
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Part 2 : เจสสิก้า -->
+        <section class="interest-part reverse">
+
+            <div class="part-image">
+                <!-- เปลี่ยนเป็นรูปเจสสิก้าของคุณได้ -->
+                <img
+                    src="imagesjessica.jpg"
+                    alt="เจสสิก้า แรงบันดาลใจในวัยเด็ก"
+                >
+
+                <div class="image-caption">
+                    Jessica Jung 💖
+                </div>
+            </div>
+
+            <div class="part-content">
+                <span class="part-number">PART 02</span>
+
+                <div class="part-icon">💖</div>
+
+                <h2>แรงบันดาลใจในวัยเด็ก</h2>
+
+                <p>
+                    อีกหนึ่งคนสำคัญคือ
+                    <span class="highlight">เจสสิก้า หรือ Jessica Jung</span>
+                    จากวง Girls' Generation หรือ SNSD
+                    เธอเปรียบเสมือนรักแรกในโลกของ K-Pop
+                    และเป็นคนที่พาฉันก้าวเข้าสู่การเป็นแฟนคลับศิลปินเกาหลี
+                    จนถึงทุกวันนี้
+                </p>
+
+                <div class="small-quote">
+                    “ความชื่นชอบในวัยเด็ก กลายเป็นความทรงจำที่ยังคงสวยงามเสมอ”
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Part 3 : ธรรมชาติและตัวตน -->
+        <section class="interest-part">
+
+            <div class="part-image">
+                <!-- รูปธรรมชาติ -->
+                <img
+                    src="nature.jpg"
+                    alt="ธรรมชาติที่ฉันชื่นชอบ"
+                >
+
+                <div class="image-caption">
+                    Simple Life & Nature 🌿
+                </div>
+            </div>
+
+            <div class="part-content">
+                <span class="part-number">PART 03</span>
+
+                <div class="part-icon">🌿</div>
+
+                <h2>ตัวตนของฉัน</h2>
+
+                <p>
+                    ฉันเป็นคนเรียบง่าย ชอบธรรมชาติ
+                    และให้ความสำคัญกับความสัมพันธ์รอบตัว
+                    แม้จะไม่ได้ผูกพันกับใครหรืออะไรได้ง่าย
+                    แต่เมื่อรู้สึกผูกพันแล้ว
+                    ฉันจะรักษาความรู้สึกนั้นไว้อย่างเต็มที่
+                </p>
+
+                <div class="small-quote">
+                    “ฉันชอบความเรียบง่าย เพราะความสุขไม่จำเป็นต้องซับซ้อน”
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Part 4 : งานศิลปะ -->
+        <section class="interest-part reverse">
+
+            <div class="part-image">
+                <!-- รูปงานศิลปะ -->
+                <img
+                    src="art.jpg"
+                    alt="งานศิลปะและจินตนาการ"
+                >
+
+                <div class="image-caption">
+                    Art & Imagination 🎨
+                </div>
+            </div>
+
+            <div class="part-content">
+                <span class="part-number">PART 04</span>
+
+                <div class="part-icon">🎨</div>
+
+                <h2>งานศิลปะ</h2>
+
+                <p>
+                    แม้ว่าฉันจะวาดรูปไม่เก่ง
+                    แต่ฉันก็หลงใหลในงานศิลปะ
+                    เพราะเชื่อว่าศิลปะคือพื้นที่ที่เปิดโอกาสให้ทุกคน
+                    ได้แสดงความคิด ความรู้สึก
+                    และจินตนาการในแบบของตัวเอง
+                </p>
+
+                <div class="small-quote">
+                    “ศิลปะไม่มีคำว่าถูกหรือผิด มีเพียงความรู้สึกที่อยากถ่ายทอด”
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Part 5 : แมว -->
+        <section class="interest-part">
+
+            <div class="part-image">
+                <!-- เปลี่ยนเป็นรูปเต้าทึงและเปาจึ -->
+                <img
+                    src="cats.jpg"
+                    alt="แมวเต้าทึงและเปาจึ"
+                >
+
+                <div class="image-caption">
+                    เต้าทึง & เปาจึ 🐱
+                </div>
+            </div>
+
+            <div class="part-content">
+                <span class="part-number">PART 05</span>
+
+                <div class="part-icon">🐱</div>
+
+                <h2>สมาชิกตัวน้อยของบ้าน</h2>
+
+                <p>
+                    ฉันมีแมวแสนน่ารัก 2 ตัว ชื่อ
+                    <span class="highlight">เต้าทึง</span>
+                    และ
+                    <span class="highlight">เปาจึ</span>
+                    ทั้งคู่เป็นเหมือนเพื่อนและสมาชิกสำคัญของครอบครัว
+                    ที่คอยสร้างรอยยิ้ม เติมเต็มความอบอุ่น
+                    และทำให้ทุกวันของฉันมีความสุขมากขึ้น
+                </p>
+
+                <div class="small-quote">
+                    “บ้านที่มีแมว คือบ้านที่เต็มไปด้วยรอยยิ้มและขนแมว”
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- คำคมท้ายหน้า -->
+    <section class="final-quote">
+        <span>💗</span>
+
+        <p>
+            “ความสุขของฉันอาจซ่อนอยู่ในเรื่องธรรมดา<br>
+            แต่ทุกเรื่องราวเหล่านั้นล้วนมีความหมายเสมอ”
+        </p>
+    </section>
+
+    <!-- ท้ายเว็บไซต์ -->
+    <footer>
+        สร้างด้วยความรักและความตั้งใจ ✨ | My Personal Website
+    </footer>
+
+</body>
+</html>
